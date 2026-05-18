@@ -1,0 +1,1224 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description"
+        content="EgoMuzor Compliance Consultants — Professional legal advice in criminal, civil, property, tax, maritime, oil & gas, aviation, sports and entertainment law. Pro-bono services available." />
+    <title>EgoMuzor Compliance | Legal Consultants Nigeria</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=Figtree:ital,wght@0,300;0,400;0,500;0,600;1,300&display=swap"
+        rel="stylesheet" />
+
+    <!-- Lucide Icons CDN -->
+    <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+
+    <!-- Shared site stylesheet -->
+    <link rel="stylesheet" href="/main-dex.css" />
+
+    <style>
+        /* ── COMPLIANCE-SPECIFIC ADDITIONS ── */
+        /* These supplement main-dex.css without overriding the brand */
+
+        /* Gold accent for compliance brand touches */
+        :root {
+            --gold: #b8860b;
+            --gold-light: #d4a017;
+            --gold-pale: #fdf8ec;
+            --gold-mid: #e6c050;
+        }
+
+        /* Compliance hero override — keeps main hero structure, swaps background tint */
+        .hero.compliance-hero .hero-mesh {
+            background:
+                radial-gradient(ellipse 90% 70% at 60% 30%, rgba(15, 111, 255, .18) 0%, transparent 55%),
+                radial-gradient(ellipse 50% 60% at 90% 80%, rgba(184, 134, 11, .12) 0%, transparent 50%),
+                radial-gradient(ellipse 40% 50% at 0% 60%, rgba(255, 107, 53, .06) 0%, transparent 50%);
+        }
+
+        /* Gold section tag variant */
+        .section-tag.tag-gold {
+            color: var(--gold);
+            background: var(--gold-pale);
+            border: 1px solid rgba(184, 134, 11, .18);
+        }
+
+        /* Practice area cards — extend service-card */
+        .practice-card {
+            background: var(--white);
+            border: 1.5px solid var(--gray-200);
+            border-radius: var(--radius-xl);
+            padding: 28px 26px;
+            transition: all var(--transition);
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        .practice-card::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, var(--blue), var(--gold-mid));
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform .35s ease;
+        }
+
+        .practice-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-lg);
+            border-color: transparent;
+        }
+
+        .practice-card:hover::after {
+            transform: scaleX(1);
+        }
+
+        .practice-icon {
+            width: 54px;
+            height: 54px;
+            border-radius: var(--radius-lg);
+            background: var(--blue-pale);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: background var(--transition);
+            flex-shrink: 0;
+        }
+
+        .practice-card:hover .practice-icon {
+            background: var(--blue);
+        }
+
+        .practice-card:hover .practice-icon i {
+            color: white !important;
+        }
+
+        .practice-card h3 {
+            font-family: var(--font-display);
+            font-size: 16px;
+            font-weight: 800;
+            color: var(--navy);
+            margin: 0;
+        }
+
+        .practice-card p {
+            font-size: 14px;
+            color: var(--gray-500);
+            line-height: 1.6;
+            margin: 0;
+        }
+
+        .practice-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 18px;
+        }
+
+        /* Attorney cards */
+        .attorney-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+        }
+
+        .attorney-card {
+            background: var(--white);
+            border: 1.5px solid var(--gray-200);
+            border-radius: var(--radius-xl);
+            overflow: hidden;
+            transition: all var(--transition);
+        }
+
+        .attorney-card:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-lg);
+            border-color: var(--blue);
+        }
+
+        .attorney-card img {
+            width: 100%;
+            height: 240px;
+            object-fit: cover;
+            object-position: top;
+        }
+
+        .attorney-body {
+            padding: 22px;
+        }
+
+        .attorney-body h3 {
+            font-family: var(--font-display);
+            font-size: 18px;
+            font-weight: 800;
+            color: var(--navy);
+            margin-bottom: 4px;
+        }
+
+        .attorney-specialty {
+            font-size: 13px;
+            font-weight: 700;
+            color: var(--blue);
+            margin-bottom: 10px;
+            text-transform: uppercase;
+            letter-spacing: .04em;
+        }
+
+        .attorney-body p {
+            font-size: 14px;
+            color: var(--gray-500);
+            line-height: 1.6;
+        }
+
+        /* Pro-bono banner */
+        .probono-band {
+            background: linear-gradient(135deg, var(--gold) 0%, var(--gold-light) 100%);
+            padding: 48px 0;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .probono-band::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(ellipse 80% 120% at 20% 50%, rgba(255, 255, 255, .12) 0%, transparent 60%);
+        }
+
+        .probono-inner {
+            position: relative;
+            z-index: 1;
+            display: flex;
+            align-items: center;
+            gap: 40px;
+            flex-wrap: wrap;
+        }
+
+        .probono-icon {
+            width: 80px;
+            height: 80px;
+            flex-shrink: 0;
+            background: rgba(255, 255, 255, .2);
+            border-radius: var(--radius-xl);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .probono-text h3 {
+            font-family: var(--font-display);
+            font-size: clamp(20px, 3vw, 28px);
+            font-weight: 900;
+            color: var(--navy);
+            margin-bottom: 8px;
+        }
+
+        .probono-text p {
+            font-size: 16px;
+            color: rgba(10, 22, 40, .7);
+            max-width: 540px;
+            line-height: 1.65;
+        }
+
+        .probono-cta {
+            margin-left: auto;
+        }
+
+        /* Stats row in dark section */
+        .legal-stats {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 0;
+            margin-top: 56px;
+        }
+
+        .legal-stat {
+            text-align: center;
+            padding: 28px 20px;
+            border-right: 1px solid rgba(255, 255, 255, .1);
+        }
+
+        .legal-stat:last-child {
+            border-right: none;
+        }
+
+        .legal-stat-num {
+            font-family: var(--font-display);
+            font-size: 42px;
+            font-weight: 900;
+            color: var(--white);
+            line-height: 1;
+        }
+
+        .legal-stat-label {
+            font-size: 13px;
+            color: rgba(255, 255, 255, .55);
+            margin-top: 6px;
+            font-weight: 500;
+        }
+
+        /* Contact form wrapper — re-use main-dex patterns */
+        .contact-form-wrap {
+            background: var(--white);
+            border: 1.5px solid var(--gray-200);
+            border-radius: var(--radius-2xl);
+            padding: 44px;
+            box-shadow: var(--shadow-md);
+        }
+
+        .contact-form-wrap h3 {
+            font-family: var(--font-display);
+            font-size: 22px;
+            font-weight: 900;
+            color: var(--navy);
+            margin-bottom: 6px;
+        }
+
+        .contact-form-wrap>p {
+            font-size: 14px;
+            color: var(--gray-500);
+            margin-bottom: 28px;
+            line-height: 1.6;
+        }
+
+        /* cdi-icon green variant for farm — keep for parity */
+        .cdi-icon.gold {
+            background: var(--gold-pale);
+        }
+
+        /* Testimonials dark on this page use standard section-navy */
+        .section-navy {
+            background: var(--navy-mid);
+        }
+
+        /* Responsive compliance grid */
+        @media (max-width: 1024px) {
+            .practice-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .attorney-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .legal-stats {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .legal-stat {
+                border-bottom: 1px solid rgba(255, 255, 255, .1);
+            }
+
+            .legal-stat:nth-child(even) {
+                border-right: none;
+            }
+        }
+
+        @media (max-width: 640px) {
+            .practice-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .attorney-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .legal-stats {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .probono-inner {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .probono-cta {
+                margin-left: 0;
+            }
+
+            .contact-form-wrap {
+                padding: 24px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- ══ TOPBAR ══ -->
+    <div class="topbar">
+        <div class="container">
+            <div class="topbar-left">
+                <span>📞 <a href="tel:+2348012345678">+234 801 234 5678</a></span>
+                <span>✉️ <a href="mailto:compliance@egomuzorgroup.com">compliance@egomuzorgroup.com</a></span>
+            </div>
+            <div class="topbar-right">
+                <a href="#">LinkedIn</a>
+                <a href="#">Twitter / X</a>
+                <a href="#contact" class="topbar-pill">Free Consultation</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- ══ HEADER ══ -->
+    <header id="main-header">
+        <div class="container">
+            <nav class="nav-wrap">
+                <a href="index.html" class="logo">
+                    <div class="logo-mark"><span>EG</span></div>
+                    <div class="logo-text">EgoMuzor Group <small>Technology Solutions</small></div>
+                </a>
+                <ul class="nav-links" id="nav-links">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="pages/services.html">Services</a></li>
+                    <li class="dropdown">
+                        <button>Service Areas ▾</button>
+                        <ul class="dropdown-menu">
+                            <li><a href="/agudor.html">Agro Support</a></li>
+                            <li><a href="compliance.html" class="active">Compliance Support</a></li>
+                        </ul>
+                    </li>
+                    <li><a href="about.html">About</a></li>
+                    <li><a href="contact.html" class="nav-cta">Contact Us</a></li>
+                </ul>
+                <button class="hamburger" id="hamburger" aria-label="Toggle menu">
+                    <span></span><span></span><span></span>
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <!-- ══ HERO ══ -->
+    <section class="hero compliance-hero">
+        <div class="hero-mesh"></div>
+        <div class="hero-grid-bg"></div>
+        <div class="container">
+            <div class="hero-inner">
+
+                <!-- Left: Content -->
+                <div class="hero-content fade-in">
+                    <div class="hero-eyebrow">
+                        <span class="dot"></span>
+                        Nigeria's Trusted Legal Advisors
+                    </div>
+                    <h1>
+                        Expert Legal<br>
+                        <span class="accent">Compliance</span> &amp;<br>
+                        <span class="accent-teal">Consulting Services</span>
+                    </h1>
+                    <p>EgoMuzor Compliance Consultants connects you with seasoned lawyers across all major practice
+                        areas. Whether it's criminal defence, corporate law, or maritime matters — our team is ready to
+                        guide you.</p>
+                    <div class="hero-btns">
+                        <a href="#contact" class="btn btn-primary btn-lg">
+                            Book Free Consultation
+                            <span class="btn-icon">→</span>
+                        </a>
+                        <a href="tel:+2348012345678" class="btn btn-outline btn-lg">📞 Call Now</a>
+                    </div>
+                    <div class="hero-trust">
+                        <div class="trust-item">
+                            <span class="trust-icon">⚖️</span>
+                            <div class="trust-text"><strong>15+ Practice Areas</strong> Full Coverage</div>
+                        </div>
+                        <div class="trust-item">
+                            <span class="trust-icon">🏅</span>
+                            <div class="trust-text"><strong>Pro-Bono</strong> Services Available</div>
+                        </div>
+                        <div class="trust-item">
+                            <span class="trust-icon">🔒</span>
+                            <div class="trust-text"><strong>100% Confidential</strong> All Consultations</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right: Hero image -->
+                <div class="hero-visual fade-in">
+                    <div class="hero-img-container">
+                        <img src="https://images.unsplash.com/photo-1589829545856-d10d557cf95f?w=900&auto=format&fit=crop&q=80"
+                            alt="Professional lawyer in consultation" loading="eager" />
+                        <div class="hero-float-card hfc-1">
+                            <div class="hfc-icon hfc-icon-blue">
+                                <i data-lucide="scale" style="color:var(--blue);width:22px;height:22px;"></i>
+                            </div>
+                            <div>
+                                <div class="hfc-label">Cases Handled</div>
+                                <div class="hfc-value">1,200+</div>
+                                <div class="hfc-sub">Across all practice areas</div>
+                            </div>
+                        </div>
+                        <div class="hero-float-card hfc-2">
+                            <div class="hfc-stars">★★★★★</div>
+                            <div class="hfc-value" style="font-size:16px;color:var(--navy);">5.0 Rating</div>
+                            <div class="hfc-sub">Verified Clients</div>
+                        </div>
+                    </div>
+                    <div class="hero-availability">⚖️ Available Mon–Sat · Free First Consult</div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ══ STATS BAR ══ -->
+    <div class="stats-bar">
+        <div class="container">
+            <div class="stats-grid">
+                <div class="stat-item">
+                    <div class="stat-number" data-target="1200" data-suffix="+">0+</div>
+                    <div class="stat-label">Cases Handled</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number" data-target="15" data-suffix="+">0+</div>
+                    <div class="stat-label">Practice Areas</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number" data-target="98" data-suffix="%">0%</div>
+                    <div class="stat-label">Client Satisfaction</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">Pro-Bono</div>
+                    <div class="stat-label">Free Legal Services</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ══ PRACTICE AREAS ══ -->
+    <section>
+        <div class="container">
+            <div class="section-header fade-in">
+                <div class="section-tag">Practice Areas</div>
+                <h2>Comprehensive Legal Services for Every Need</h2>
+                <p>Our well-trained legal team covers the full spectrum of Nigerian and international law. Whatever your
+                    legal challenge — we have the expertise to advise and represent you.</p>
+            </div>
+            <div class="practice-grid">
+
+                <div class="practice-card fade-in">
+                    <div class="practice-icon">
+                        <i data-lucide="shield-alert" style="color:var(--blue);width:24px;height:24px;"></i>
+                    </div>
+                    <h3>Criminal Law</h3>
+                    <p>Defence and prosecution in criminal matters across all Nigerian courts — from magistrate to
+                        Supreme Court level.</p>
+                </div>
+
+                <div class="practice-card fade-in">
+                    <div class="practice-icon">
+                        <i data-lucide="users" style="color:var(--blue);width:24px;height:24px;"></i>
+                    </div>
+                    <h3>Civil Law</h3>
+                    <p>Dispute resolution, litigation, and civil claims including contracts, negligence, and personal
+                        injury.</p>
+                </div>
+
+                <div class="practice-card fade-in">
+                    <div class="practice-icon">
+                        <i data-lucide="home" style="color:var(--blue);width:24px;height:24px;"></i>
+                    </div>
+                    <h3>Property Law</h3>
+                    <p>Land acquisition, title deeds, tenancy agreements, conveyancing, and real estate dispute
+                        resolution.</p>
+                </div>
+
+                <div class="practice-card fade-in">
+                    <div class="practice-icon">
+                        <i data-lucide="file-text" style="color:var(--blue);width:24px;height:24px;"></i>
+                    </div>
+                    <h3>Insurance Law</h3>
+                    <p>Claims handling, policy disputes, insurance litigation, and regulatory compliance for insurers
+                        and policyholders.</p>
+                </div>
+
+                <div class="practice-card fade-in">
+                    <div class="practice-icon">
+                        <i data-lucide="leaf" style="color:var(--blue);width:24px;height:24px;"></i>
+                    </div>
+                    <h3>Environmental Law</h3>
+                    <p>Regulatory compliance, pollution claims, environmental impact assessments, and green energy legal
+                        frameworks.</p>
+                </div>
+
+                <div class="practice-card fade-in">
+                    <div class="practice-icon">
+                        <i data-lucide="globe" style="color:var(--blue);width:24px;height:24px;"></i>
+                    </div>
+                    <h3>International Law</h3>
+                    <p>Cross-border disputes, treaties, international trade law, human rights, and foreign investment
+                        frameworks.</p>
+                </div>
+
+                <div class="practice-card fade-in">
+                    <div class="practice-icon">
+                        <i data-lucide="trophy" style="color:var(--blue);width:24px;height:24px;"></i>
+                    </div>
+                    <h3>Sports Law</h3>
+                    <p>Athlete contracts, sports governance, anti-doping, image rights, sponsorship, and disciplinary
+                        proceedings.</p>
+                </div>
+
+                <div class="practice-card fade-in">
+                    <div class="practice-icon">
+                        <i data-lucide="anchor" style="color:var(--blue);width:24px;height:24px;"></i>
+                    </div>
+                    <h3>Maritime Law</h3>
+                    <p>Shipping contracts, cargo disputes, ship arrests, admiralty jurisdiction, and maritime insurance
+                        claims.</p>
+                </div>
+
+                <div class="practice-card fade-in">
+                    <div class="practice-icon">
+                        <i data-lucide="flame" style="color:var(--blue);width:24px;height:24px;"></i>
+                    </div>
+                    <h3>Oil & Gas Law</h3>
+                    <p>Upstream/downstream contracts, licensing, joint ventures, NNPC regulatory matters, and host
+                        community agreements.</p>
+                </div>
+
+                <div class="practice-card fade-in">
+                    <div class="practice-icon">
+                        <i data-lucide="receipt" style="color:var(--blue);width:24px;height:24px;"></i>
+                    </div>
+                    <h3>Tax Law</h3>
+                    <p>Tax planning, FIRS disputes, transfer pricing, VAT compliance, and tax litigation for individuals
+                        and corporates.</p>
+                </div>
+
+                <div class="practice-card fade-in">
+                    <div class="practice-icon">
+                        <i data-lucide="plane" style="color:var(--blue);width:24px;height:24px;"></i>
+                    </div>
+                    <h3>Aviation Law</h3>
+                    <p>Aircraft registration, air service agreements, accident liability, NCAA regulatory compliance,
+                        and airline contracts.</p>
+                </div>
+
+                <div class="practice-card fade-in">
+                    <div class="practice-icon">
+                        <i data-lucide="music" style="color:var(--blue);width:24px;height:24px;"></i>
+                    </div>
+                    <h3>Entertainment Law</h3>
+                    <p>Music contracts, film production, IP rights, talent management, royalties, and digital content
+                        licensing.</p>
+                </div>
+
+            </div>
+            <!-- Extra row: Business Law -->
+            <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:18px;margin-top:18px;" class="fade-in">
+                <div class="practice-card">
+                    <div class="practice-icon">
+                        <i data-lucide="briefcase" style="color:var(--blue);width:24px;height:24px;"></i>
+                    </div>
+                    <h3>Business Law</h3>
+                    <p>Company formation, M&A, shareholders agreements, corporate governance, commercial contracts, and
+                        regulatory filings for Nigerian and international businesses.</p>
+                </div>
+                <div class="practice-card" style="background:var(--navy);border-color:var(--blue);">
+                    <div class="practice-icon" style="background:rgba(255,255,255,.1);">
+                        <i data-lucide="heart-handshake" style="color:var(--teal);width:24px;height:24px;"></i>
+                    </div>
+                    <h3 style="color:white;">Pro-Bono Legal Services</h3>
+                    <p style="color:rgba(255,255,255,.65);">We believe justice should be accessible to all. EgoMuzor
+                        Compliance offers free legal representation and advice to qualifying individuals and civil
+                        society organisations.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ══ WHY CHOOSE US ══ -->
+    <section class="section-dark">
+        <div class="container">
+            <div class="section-header fade-in">
+                <div class="section-tag tag-teal">Why EgoMuzor Compliance</div>
+                <h2>Legal Counsel You Can Trust</h2>
+                <p>Our lawyers are more than advisors — they are partners committed to protecting your rights and
+                    interests at every step.</p>
+            </div>
+            <div class="why-grid">
+                <div class="why-card fade-in">
+                    <div class="why-icon">
+                        <i data-lucide="shield-check" style="color:var(--teal);width:32px;height:32px;"></i>
+                    </div>
+                    <h3>Experienced Legal Team</h3>
+                    <p>Our attorneys are called to the Nigerian Bar with decades of combined experience across all
+                        practice areas and jurisdictions.</p>
+                </div>
+                <div class="why-card fade-in">
+                    <div class="why-icon">
+                        <i data-lucide="lock" style="color:var(--teal);width:32px;height:32px;"></i>
+                    </div>
+                    <h3>Strict Confidentiality</h3>
+                    <p>All consultations and case details are protected under attorney-client privilege. Your
+                        information stays private, always.</p>
+                </div>
+                <div class="why-card fade-in">
+                    <div class="why-icon">
+                        <i data-lucide="clock" style="color:var(--teal);width:32px;height:32px;"></i>
+                    </div>
+                    <h3>Swift Response Time</h3>
+                    <p>Initial consultation response within 24 hours. Urgent matters handled same day. We know time is
+                        critical in legal affairs.</p>
+                </div>
+                <div class="why-card fade-in">
+                    <div class="why-icon">
+                        <i data-lucide="hand-coins" style="color:var(--teal);width:32px;height:32px;"></i>
+                    </div>
+                    <h3>Transparent Billing</h3>
+                    <p>Clear, upfront fee structures with no hidden charges. We discuss costs honestly before committing
+                        to any engagement.</p>
+                </div>
+                <div class="why-card fade-in">
+                    <div class="why-icon">
+                        <i data-lucide="globe-2" style="color:var(--teal);width:32px;height:32px;"></i>
+                    </div>
+                    <h3>Local & International Reach</h3>
+                    <p>Deep knowledge of Nigerian law with strong networks across international jurisdictions for
+                        cross-border matters.</p>
+                </div>
+                <div class="why-card fade-in">
+                    <div class="why-icon">
+                        <i data-lucide="heart-handshake" style="color:var(--teal);width:32px;height:32px;"></i>
+                    </div>
+                    <h3>Pro-Bono Commitment</h3>
+                    <p>We dedicate a percentage of our capacity to free legal services for those who cannot afford
+                        representation. Justice for all.</p>
+                </div>
+            </div>
+
+            <!-- Legal Stats Row -->
+            <div class="legal-stats fade-in">
+                <div class="legal-stat">
+                    <div class="legal-stat-num" data-target="1200" data-suffix="+">0+</div>
+                    <div class="legal-stat-label">Cases Successfully Handled</div>
+                </div>
+                <div class="legal-stat">
+                    <div class="legal-stat-num" data-target="20" data-suffix="+">0+</div>
+                    <div class="legal-stat-label">Qualified Attorneys</div>
+                </div>
+                <div class="legal-stat">
+                    <div class="legal-stat-num" data-target="15" data-suffix="+">0+</div>
+                    <div class="legal-stat-label">Years Combined Experience</div>
+                </div>
+                <div class="legal-stat">
+                    <div class="legal-stat-num">Free</div>
+                    <div class="legal-stat-label">First Consultation</div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- ══ HOW IT WORKS ══ -->
+    <section class="section-light">
+        <div class="container">
+            <div class="section-header fade-in">
+                <div class="section-tag">Our Process</div>
+                <h2>How We Work With You</h2>
+                <p>From first contact to case resolution — a clear, transparent process designed to give you confidence
+                    at every stage.</p>
+            </div>
+            <div class="process-steps">
+                <div class="step fade-in">
+                    <div class="step-num">1</div>
+                    <h3>Free Consultation</h3>
+                    <p>Contact us and speak directly with a qualified attorney to discuss your legal matter — no fees,
+                        no obligation.</p>
+                </div>
+                <div class="step fade-in">
+                    <div class="step-num">2</div>
+                    <h3>Case Assessment</h3>
+                    <p>We review your situation, identify key legal issues, and outline the best strategy and expected
+                        outcomes.</p>
+                </div>
+                <div class="step fade-in">
+                    <div class="step-num">3</div>
+                    <h3>Engagement & Planning</h3>
+                    <p>We agree on fees, timelines, and next steps transparently. You are fully briefed before any work
+                        begins.</p>
+                </div>
+                <div class="step fade-in">
+                    <div class="step-num">4</div>
+                    <h3>Resolution & Support</h3>
+                    <p>Our team actively represents and advises through every step until your legal matter is fully
+                        resolved.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ══ TWO-COL: ABOUT THE FIRM ══ -->
+    <section>
+        <div class="container">
+            <div class="two-col">
+                <div class="img-frame fade-in">
+                    <img src="https://images.unsplash.com/photo-1521791136064-7986c2920216?w=900&auto=format&fit=crop&q=80"
+                        alt="Legal team in boardroom discussion" loading="lazy" />
+                    <div class="img-badge-float">
+                        <strong>15+</strong>
+                        <span>Practice<br>Areas Covered</span>
+                    </div>
+                </div>
+                <div class="fade-in">
+                    <div class="section-tag tag-gold">About the Firm</div>
+                    <h2
+                        style="font-family:var(--font-display);font-size:clamp(28px,3.5vw,38px);font-weight:900;color:var(--navy);line-height:1.15;margin-bottom:16px;letter-spacing:-.02em;">
+                        Committed to Justice,<br>Guided by Integrity
+                    </h2>
+                    <p style="color:var(--gray-500);font-size:16px;line-height:1.75;margin-bottom:6px;">
+                        EgoMuzor Compliance Consultants is the legal advisory arm of EgoMuzor Group. Our team of
+                        well-trained, passionate attorneys provides expert legal counsel to individuals, businesses,
+                        NGOs, and public sector bodies across Nigeria and internationally.
+                    </p>
+                    <ul class="check-list">
+                        <li><span class="chk"></span>All attorneys called to the Nigerian Bar Association</li>
+                        <li><span class="chk"></span>Specialist expertise across 15+ legal domains</li>
+                        <li><span class="chk"></span>Pro-bono services for qualifying individuals</li>
+                        <li><span class="chk"></span>Strict attorney-client privilege on all matters</li>
+                        <li><span class="chk"></span>Multilingual legal support available</li>
+                    </ul>
+                    <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:30px;">
+                        <a href="#contact" class="btn btn-primary">Book a Consultation <span
+                                class="btn-icon">→</span></a>
+                        <a href="about.html" class="btn btn-ghost btn-sm" style="align-self:center;">About EgoMuzor
+                            Group</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ══ PRO-BONO BAND ══ -->
+    <div class="probono-band">
+        <div class="container">
+            <div class="probono-inner fade-in">
+                <div class="probono-icon">
+                    <i data-lucide="heart-handshake" style="color:var(--navy);width:40px;height:40px;"></i>
+                </div>
+                <div class="probono-text">
+                    <h3>We Offer Pro-Bono Legal Services</h3>
+                    <p>EgoMuzor Compliance believes that quality legal representation should not be a privilege of the
+                        wealthy. We provide free legal advice and representation to qualifying individuals, communities,
+                        and civil society organisations in genuine need.</p>
+                </div>
+                <div class="probono-cta">
+                    <a href="#contact" class="btn btn-blue btn-lg">Apply for Pro-Bono →</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ══ ATTORNEYS ══ -->
+    <section class="section-light">
+        <div class="container">
+            <div class="section-header fade-in">
+                <div class="section-tag">Our Legal Team</div>
+                <h2>Meet Our Attorneys</h2>
+                <p>Our lawyers bring depth, focus, and dedication to every case. Diverse backgrounds, one shared
+                    commitment — your legal success.</p>
+            </div>
+            <div class="attorney-grid">
+                <div class="attorney-card fade-in">
+                    <img src="https://images.unsplash.com/photo-1560250097-0b93528c311a?w=600&auto=format&fit=crop&q=80"
+                        alt="Senior Partner at EgoMuzor Compliance" loading="lazy" />
+                    <div class="attorney-body">
+                        <h3>Chukwuemeka Obi</h3>
+                        <div class="attorney-specialty">Criminal &amp; Civil Law</div>
+                        <p>Over 18 years of courtroom experience. Called to the Nigerian Bar in 2006, with landmark
+                            victories in the Federal High Court and Court of Appeal.</p>
+                    </div>
+                </div>
+                <div class="attorney-card fade-in">
+                    <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=600&auto=format&fit=crop&q=80"
+                        alt="Attorney at EgoMuzor Compliance" loading="lazy" />
+                    <div class="attorney-body">
+                        <h3>Adaeze Nnaji</h3>
+                        <div class="attorney-specialty">Oil &amp; Gas · Environmental Law</div>
+                        <p>Specialist in NNPC regulatory matters and environmental litigation. Former legal adviser to a
+                            leading upstream operator in Nigeria's Niger Delta.</p>
+                    </div>
+                </div>
+                <div class="attorney-card fade-in">
+                    <img src="https://images.unsplash.com/photo-1537368910025-700350fe46c7?w=600&auto=format&fit=crop&q=80"
+                        alt="Attorney at EgoMuzor Compliance" loading="lazy" />
+                    <div class="attorney-body">
+                        <h3>Babatunde Akande</h3>
+                        <div class="attorney-specialty">Tax · Business · International Law</div>
+                        <p>Expert in cross-border transactions and FIRS dispute resolution. Advised SMEs and
+                            multinational corporations on Nigerian tax and corporate compliance since 2010.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ══ TESTIMONIALS ══ -->
+    <section class="section-navy">
+        <div class="container">
+            <div class="section-header fade-in">
+                <div class="section-tag tag-teal">Client Testimonials</div>
+                <h2>What Our Clients Say</h2>
+                <p>From individuals to corporations — hear how EgoMuzor Compliance has made a real difference in legal
+                    outcomes.</p>
+            </div>
+            <div class="testimonials-grid">
+                <div class="testi-card fade-in">
+                    <div class="testi-stars">★★★★★</div>
+                    <p class="testi-text">EgoMuzor's legal team handled our company's tax dispute with FIRS
+                        professionally and with clear strategy. We saved millions in penalties and avoided litigation.
+                        Brilliant work!</p>
+                    <div class="testi-author">
+                        <div class="testi-avatar">KO</div>
+                        <div>
+                            <div class="testi-name">Kunle Okafor</div>
+                            <div class="testi-role">CEO, Okafor Logistics Ltd., Lagos</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="testi-card fade-in">
+                    <div class="testi-stars">★★★★★</div>
+                    <p class="testi-text">I was facing a complex property dispute that had dragged on for years. Within
+                        three months of engaging EgoMuzor Compliance, we had a full resolution in our favour.
+                        Outstanding attorneys.</p>
+                    <div class="testi-author">
+                        <div class="testi-avatar">FI</div>
+                        <div>
+                            <div class="testi-name">Folake Ibidapo</div>
+                            <div class="testi-role">Private Client, Abuja</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="testi-card fade-in">
+                    <div class="testi-stars">★★★★★</div>
+                    <p class="testi-text">As an entertainment company, we needed solid contract and IP protection.
+                        EgoMuzor Compliance gave us exactly that — clear agreements, strong rights, and a team that
+                        actually understands the creative industry.</p>
+                    <div class="testi-author">
+                        <div class="testi-avatar">DN</div>
+                        <div>
+                            <div class="testi-name">Dapo Nwosu</div>
+                            <div class="testi-role">Founder, NaijaMedia Productions</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ══ TWO-COL: DIGITAL COMPLIANCE ══ -->
+    <section>
+        <div class="container">
+            <div class="two-col">
+                <div class="fade-in">
+                    <div class="section-tag">Corporate Compliance</div>
+                    <h2
+                        style="font-family:var(--font-display);font-size:clamp(28px,3.5vw,38px);font-weight:900;color:var(--navy);line-height:1.15;margin-bottom:16px;letter-spacing:-.02em;">
+                        Helping Businesses Stay<br>Compliant & Protected
+                    </h2>
+                    <p style="color:var(--gray-500);font-size:16px;line-height:1.75;margin-bottom:6px;">
+                        Regulatory non-compliance can cripple a business. EgoMuzor Compliance works alongside your
+                        management team to identify risks, build compliance frameworks, and protect you from regulatory
+                        penalties across industries.
+                    </p>
+                    <ul class="check-list">
+                        <li><span class="chk"></span>Corporate governance and board advisory</li>
+                        <li><span class="chk"></span>CAC filings, Annual Returns, and regulatory submissions</li>
+                        <li><span class="chk"></span>Data protection and NDPR compliance</li>
+                        <li><span class="chk"></span>Employment law and HR policy frameworks</li>
+                        <li><span class="chk"></span>Anti-money laundering (AML) and KYC compliance</li>
+                    </ul>
+                    <div style="margin-top:28px;">
+                        <a href="#contact" class="btn btn-primary">Get Compliance Advice →</a>
+                    </div>
+                </div>
+                <div class="img-frame fade-in">
+                    <img src="https://images.unsplash.com/photo-1450101499163-c8848c66ca85?w=900&auto=format&fit=crop&q=80"
+                        alt="Business compliance and legal documents" loading="lazy" />
+                    <div class="img-badge-float">
+                        <strong>NDPR</strong>
+                        <span>Compliance<br>Advisory</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ══ CTA BAND ══ -->
+    <div class="cta-band">
+        <div class="container">
+            <div class="cta-inner fade-in">
+                <h2>Contact Our Well-Trained Lawyers Today</h2>
+                <p>Get expert legal advice for criminal, civil, property, tax, maritime, oil &amp; gas, aviation,
+                    sports, entertainment, and business law matters. Your first consultation is free.</p>
+                <div class="cta-btns">
+                    <a href="#contact" class="btn btn-teal btn-lg">Book Free Consultation <span
+                            class="btn-icon">→</span></a>
+                    <a href="tel:+2348012345678" class="btn btn-outline btn-lg">📞 Call Now</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ══ CONTACT FORM ══ -->
+    <section id="contact">
+        <div class="container">
+            <div class="contact-grid">
+
+                <!-- Left: details -->
+                <div class="contact-info fade-in">
+                    <div class="section-tag tag-gold" style="margin-bottom:16px;">Get Legal Help</div>
+                    <h2>Speak With a Lawyer Today</h2>
+                    <p>Fill in the form and one of our qualified attorneys will contact you within 24 hours. All
+                        enquiries are strictly confidential.</p>
+
+                    <div class="contact-detail-item">
+                        <div class="cdi-icon">📞</div>
+                        <div class="cdi-text">
+                            <strong>Phone</strong>
+                            <span><a href="tel:+2348012345678">+234 801 234 5678</a></span>
+                        </div>
+                    </div>
+                    <div class="contact-detail-item">
+                        <div class="cdi-icon">✉️</div>
+                        <div class="cdi-text">
+                            <strong>Legal Email</strong>
+                            <span><a href="mailto:compliance@egomuzorgroup.com">compliance@egomuzorgroup.com</a></span>
+                        </div>
+                    </div>
+                    <div class="contact-detail-item">
+                        <div class="cdi-icon">📍</div>
+                        <div class="cdi-text">
+                            <strong>Office</strong>
+                            <span>Victoria Island, Lagos, Nigeria</span>
+                        </div>
+                    </div>
+                    <div class="contact-detail-item">
+                        <div class="cdi-icon">🕐</div>
+                        <div class="cdi-text">
+                            <strong>Office Hours</strong>
+                            <span>Mon–Fri: 8am–6pm | Urgent matters 24/7</span>
+                        </div>
+                    </div>
+                    <div class="contact-detail-item">
+                        <div class="cdi-icon">🔒</div>
+                        <div class="cdi-text">
+                            <strong>Confidentiality</strong>
+                            <span>All consultations protected by attorney-client privilege</span>
+                        </div>
+                    </div>
+
+                    <!-- Practice area quick links -->
+                    <div
+                        style="margin-top:28px;padding:20px;background:var(--off-white);border-radius:var(--radius-lg);">
+                        <p
+                            style="font-size:13px;font-weight:800;color:var(--navy);text-transform:uppercase;letter-spacing:.06em;margin-bottom:12px;">
+                            Quick Practice Links</p>
+                        <div style="display:flex;flex-wrap:wrap;gap:8px;">
+                            <span
+                                style="font-size:12px;font-weight:700;background:var(--blue-pale);color:var(--blue);padding:4px 12px;border-radius:100px;">Criminal</span>
+                            <span
+                                style="font-size:12px;font-weight:700;background:var(--blue-pale);color:var(--blue);padding:4px 12px;border-radius:100px;">Civil</span>
+                            <span
+                                style="font-size:12px;font-weight:700;background:var(--blue-pale);color:var(--blue);padding:4px 12px;border-radius:100px;">Property</span>
+                            <span
+                                style="font-size:12px;font-weight:700;background:var(--blue-pale);color:var(--blue);padding:4px 12px;border-radius:100px;">Tax</span>
+                            <span
+                                style="font-size:12px;font-weight:700;background:var(--blue-pale);color:var(--blue);padding:4px 12px;border-radius:100px;">Oil
+                                &amp; Gas</span>
+                            <span
+                                style="font-size:12px;font-weight:700;background:var(--blue-pale);color:var(--blue);padding:4px 12px;border-radius:100px;">Maritime</span>
+                            <span
+                                style="font-size:12px;font-weight:700;background:var(--blue-pale);color:var(--blue);padding:4px 12px;border-radius:100px;">Aviation</span>
+                            <span
+                                style="font-size:12px;font-weight:700;background:var(--blue-pale);color:var(--blue);padding:4px 12px;border-radius:100px;">Sports</span>
+                            <span
+                                style="font-size:12px;font-weight:700;background:var(--blue-pale);color:var(--blue);padding:4px 12px;border-radius:100px;">Entertainment</span>
+                            <span
+                                style="font-size:12px;font-weight:700;background:var(--blue-pale);color:var(--blue);padding:4px 12px;border-radius:100px;">Business</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right: form → mailto -->
+                <div class="contact-form-wrap fade-in">
+                    <h3>Book Your Free Consultation</h3>
+                    <p>All fields marked * are required. Your enquiry is sent directly to our legal team and treated in
+                        strict confidence.</p>
+
+                    <form id="compliance-form" action="mailto:compliance@egomuzorgroup.com" method="POST"
+                        enctype="text/plain">
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="fname">First Name *</label>
+                                <input type="text" id="fname" name="First Name" placeholder="Chukwuemeka" required />
+                            </div>
+                            <div class="form-group">
+                                <label for="lname">Last Name *</label>
+                                <input type="text" id="lname" name="Last Name" placeholder="Obi" required />
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="email">Email Address *</label>
+                                <input type="email" id="email" name="Email" placeholder="chukwu@yourcompany.com"
+                                    required />
+                            </div>
+                            <div class="form-group">
+                                <label for="phone">Phone Number *</label>
+                                <input type="tel" id="phone" name="Phone" placeholder="+234 800 000 0000" required />
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="practice">Practice Area *</label>
+                            <select id="practice" name="Practice Area" required>
+                                <option value="">Select a practice area...</option>
+                                <option>Criminal Law</option>
+                                <option>Civil Law</option>
+                                <option>Property Law</option>
+                                <option>Insurance Law</option>
+                                <option>Environmental Law</option>
+                                <option>International Law</option>
+                                <option>Sports Law</option>
+                                <option>Maritime Law</option>
+                                <option>Oil &amp; Gas Law</option>
+                                <option>Tax Law</option>
+                                <option>Aviation Law</option>
+                                <option>Entertainment Law</option>
+                                <option>Business Law</option>
+                                <option>Pro-Bono Request</option>
+                                <option>Not Sure — Need Advice</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="urgency">Urgency Level *</label>
+                            <select id="urgency" name="Urgency" required>
+                                <option value="">Select urgency...</option>
+                                <option>Urgent — Within 24 hours</option>
+                                <option>Soon — Within a week</option>
+                                <option>General — No immediate deadline</option>
+                                <option>Pro-Bono Application</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="message">Brief Description of Your Legal Matter *</label>
+                            <textarea id="message" name="Message"
+                                placeholder="Please describe your legal situation in brief. Include relevant dates, parties involved, and any court or regulatory proceedings already underway. All information is strictly confidential."
+                                required></textarea>
+                        </div>
+
+                        <div
+                            style="display:flex;align-items:flex-start;gap:10px;margin-bottom:20px;padding:12px 16px;background:var(--off-white);border-radius:var(--radius-md);">
+                            <input type="checkbox" id="consent" name="Consent" required
+                                style="width:auto;margin-top:3px;accent-color:var(--blue);" />
+                            <label for="consent"
+                                style="font-size:13px;font-weight:500;color:var(--gray-500);line-height:1.5;cursor:pointer;">
+                                I understand that submitting this form does not create an attorney-client relationship.
+                                All information provided is treated with strict confidentiality. *
+                            </label>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary" style="width:100%;justify-content:center;">
+                            <i data-lucide="send" style="width:18px;height:18px;"></i>
+                            Send Legal Enquiry
+                        </button>
+
+                    </form>
+
+                    <div
+                        style="margin-top:16px;padding:14px 18px;background:#eff6ff;border-radius:var(--radius-md);border:1px solid #bfdbfe;font-size:13.5px;color:#1e40af;line-height:1.6;display:flex;gap:10px;align-items:flex-start;">
+                        <i data-lucide="info"
+                            style="width:18px;height:18px;flex-shrink:0;margin-top:2px;color:#1e40af;"></i>
+                        <span><strong>What happens next?</strong> Your enquiry is emailed directly to <a
+                                href="mailto:compliance@egomuzorgroup.com"
+                                style="color:#1e40af;font-weight:700;">compliance@egomuzorgroup.com</a>. A qualified
+                            attorney will contact you within 24 hours to discuss your matter confidentially.</span>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ══ FOOTER ══ -->
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <a href="index.html" class="logo">
+                        <div class="logo-mark"><span>EG</span></div>
+                        <div class="logo-text">EgoMuzor Group <small>Technology Solutions</small></div>
+                    </a>
+                    <p>EgoMuzor Compliance Consultants — Expert legal advisory across all major practice areas in
+                        Nigeria and internationally. Pro-bono services available.</p>
+                    <div class="footer-socials">
+                        <a href="#" class="fsoc">f</a>
+                        <a href="#" class="fsoc">𝕏</a>
+                        <a href="#" class="fsoc">in</a>
+                        <a href="#" class="fsoc">📷</a>
+                    </div>
+                </div>
+                <div class="footer-col">
+                    <h4>Practice Areas</h4>
+                    <a href="#contact">Criminal Law</a>
+                    <a href="#contact">Civil Law</a>
+                    <a href="#contact">Property Law</a>
+                    <a href="#contact">Oil &amp; Gas Law</a>
+                    <a href="#contact">Tax Law</a>
+                    <a href="#contact">Entertainment Law</a>
+                </div>
+                <div class="footer-col">
+                    <h4>EgoMuzor Group</h4>
+                    <a href="index.html">Home</a>
+                    <a href="pages/services.html">IT Services</a>
+                    <a href="/agudor.html">Agudor Farm</a>
+                    <a href="about.html">About Us</a>
+                    <a href="contact.html">Contact</a>
+                </div>
+                <div class="footer-col footer-contact-info">
+                    <h4>Legal Contact</h4>
+                    <p>📞 <a href="tel:+2348012345678">+234 801 234 5678</a></p>
+                    <p>✉️ <a href="mailto:compliance@egomuzorgroup.com">compliance@egomuzorgroup.com</a></p>
+                    <p>📍 Victoria Island, Lagos, Nigeria</p>
+                    <p>🕐 Mon–Fri: 8am–6pm</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <span>© 2025 EgoMuzor Group · Compliance Consultants. All rights reserved.</span>
+                <span>
+                    <a href="#">Privacy Policy</a> &nbsp;·&nbsp;
+                    <a href="#">Terms of Service</a> &nbsp;·&nbsp;
+                    <a href="index.html">Back to Main Site</a>
+                </span>
+            </div>
+        </div>
+    </footer>
+
+    <button id="back-to-top" aria-label="Back to top">↑</button>
+
+    <!-- Lucide init -->
+    <script>
+        lucide.createIcons();
+    </script>
+
+    <!-- Site JS (same main.js) -->
+    <script src="/main.js"></script>
+
+</body>
+
+</html>

@@ -1,0 +1,225 @@
+/* ============================================================
+   APPEND THESE RULES TO THE BOTTOM OF main-dex.css
+   They power compliance.html without touching any existing styles
+   ============================================================ */
+
+/* ── Gold accent variables (compliance brand) ── */
+:root {
+  --gold:       #b8860b;
+  --gold-light: #d4a017;
+  --gold-pale:  #fdf8ec;
+  --gold-mid:   #e6c050;
+}
+
+/* ── Gold section-tag variant ── */
+.section-tag.tag-gold {
+  color: var(--gold);
+  background: var(--gold-pale);
+  border: 1px solid rgba(184,134,11,.18);
+}
+
+/* ── Practice area card grid ── */
+.practice-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 18px;
+}
+
+.practice-card {
+  background: var(--white);
+  border: 1.5px solid var(--gray-200);
+  border-radius: var(--radius-xl);
+  padding: 28px 26px;
+  transition: all var(--transition);
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.practice-card::after {
+  content: '';
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--blue), var(--gold-mid));
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform .35s ease;
+}
+.practice-card:hover {
+  transform: translateY(-5px);
+  box-shadow: var(--shadow-lg);
+  border-color: transparent;
+}
+.practice-card:hover::after { transform: scaleX(1); }
+
+.practice-icon {
+  width: 54px; height: 54px;
+  border-radius: var(--radius-lg);
+  background: var(--blue-pale);
+  display: flex; align-items: center; justify-content: center;
+  transition: background var(--transition);
+  flex-shrink: 0;
+}
+.practice-card:hover .practice-icon { background: var(--blue); }
+.practice-card:hover .practice-icon i { color: white !important; }
+
+.practice-card h3 {
+  font-family: var(--font-display);
+  font-size: 16px; font-weight: 800;
+  color: var(--navy);
+  margin: 0;
+}
+.practice-card p {
+  font-size: 14px; color: var(--gray-500);
+  line-height: 1.6; margin: 0;
+}
+
+/* ── Attorney cards ── */
+.attorney-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+.attorney-card {
+  background: var(--white);
+  border: 1.5px solid var(--gray-200);
+  border-radius: var(--radius-xl);
+  overflow: hidden;
+  transition: all var(--transition);
+}
+.attorney-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-lg);
+  border-color: var(--blue);
+}
+.attorney-card img {
+  width: 100%; height: 240px;
+  object-fit: cover; object-position: top;
+}
+.attorney-body { padding: 22px; }
+.attorney-body h3 {
+  font-family: var(--font-display);
+  font-size: 18px; font-weight: 800;
+  color: var(--navy); margin-bottom: 4px;
+}
+.attorney-specialty {
+  font-size: 13px; font-weight: 700;
+  color: var(--blue); margin-bottom: 10px;
+  text-transform: uppercase; letter-spacing: .04em;
+}
+.attorney-body p {
+  font-size: 14px; color: var(--gray-500);
+  line-height: 1.6;
+}
+
+/* ── Pro-bono band ── */
+.probono-band {
+  background: linear-gradient(135deg, var(--gold) 0%, var(--gold-light) 100%);
+  padding: 48px 0;
+  position: relative; overflow: hidden;
+}
+.probono-band::before {
+  content: '';
+  position: absolute; inset: 0;
+  background: radial-gradient(ellipse 80% 120% at 20% 50%, rgba(255,255,255,.12) 0%, transparent 60%);
+}
+.probono-inner {
+  position: relative; z-index: 1;
+  display: flex; align-items: center;
+  gap: 40px; flex-wrap: wrap;
+}
+.probono-icon {
+  width: 80px; height: 80px; flex-shrink: 0;
+  background: rgba(255,255,255,.2);
+  border-radius: var(--radius-xl);
+  display: flex; align-items: center; justify-content: center;
+}
+.probono-text h3 {
+  font-family: var(--font-display);
+  font-size: clamp(20px,3vw,28px);
+  font-weight: 900; color: var(--navy);
+  margin-bottom: 8px;
+}
+.probono-text p {
+  font-size: 16px; color: rgba(10,22,40,.7);
+  max-width: 540px; line-height: 1.65;
+}
+.probono-cta { margin-left: auto; }
+
+/* ── Legal stats row (inside section-dark) ── */
+.legal-stats {
+  display: grid;
+  grid-template-columns: repeat(4,1fr);
+  gap: 0;
+  margin-top: 56px;
+  border-top: 1px solid rgba(255,255,255,.08);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+}
+.legal-stat {
+  text-align: center;
+  padding: 32px 20px;
+  border-right: 1px solid rgba(255,255,255,.1);
+}
+.legal-stat:last-child { border-right: none; }
+.legal-stat-num {
+  font-family: var(--font-display);
+  font-size: 42px; font-weight: 900;
+  color: var(--white); line-height: 1;
+}
+.legal-stat-label {
+  font-size: 13px; color: rgba(255,255,255,.55);
+  margin-top: 6px; font-weight: 500;
+}
+
+/* ── Contact form wrapper (compliance page) ── */
+.contact-form-wrap {
+  background: var(--white);
+  border: 1.5px solid var(--gray-200);
+  border-radius: var(--radius-2xl);
+  padding: 44px;
+  box-shadow: var(--shadow-md);
+}
+.contact-form-wrap h3 {
+  font-family: var(--font-display);
+  font-size: 22px; font-weight: 900;
+  color: var(--navy); margin-bottom: 6px;
+}
+.contact-form-wrap > p {
+  font-size: 14px; color: var(--gray-500);
+  margin-bottom: 28px; line-height: 1.6;
+}
+
+/* ── #btt alias for pages using id="back-to-top" via main.js ── */
+/* main.js looks for #back-to-top; the existing #btt rule covers pages
+   that use id="btt". Both IDs are styled here for safety. */
+#back-to-top {
+  position: fixed; bottom: 28px; right: 28px; z-index: 999;
+  width: 46px; height: 46px; border-radius: 50%;
+  background: var(--blue); color: white;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 20px; box-shadow: var(--shadow-md);
+  opacity: 0; visibility: hidden; transition: all var(--transition);
+  cursor: pointer; border: none;
+}
+#back-to-top.show { opacity: 1; visibility: visible; }
+#back-to-top:hover { background: var(--blue-mid); transform: translateY(-3px); }
+
+/* ── Responsive: compliance-specific breakpoints ── */
+@media (max-width: 1024px) {
+  .practice-grid { grid-template-columns: repeat(2,1fr); }
+  .attorney-grid { grid-template-columns: repeat(2,1fr); }
+  .legal-stats   { grid-template-columns: repeat(2,1fr); }
+  .legal-stat    { border-bottom: 1px solid rgba(255,255,255,.1); }
+  .legal-stat:nth-child(even) { border-right: none; }
+}
+@media (max-width: 640px) {
+  .practice-grid  { grid-template-columns: 1fr; }
+  .attorney-grid  { grid-template-columns: 1fr; }
+  .legal-stats    { grid-template-columns: repeat(2,1fr); }
+  .probono-inner  { flex-direction: column; text-align: center; }
+  .probono-cta    { margin-left: 0; }
+  .contact-form-wrap { padding: 24px; }
+}
